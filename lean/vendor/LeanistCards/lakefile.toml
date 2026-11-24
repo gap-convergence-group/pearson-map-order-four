@@ -1,0 +1,8 @@
+name = "LeanistCards"
+version = "0.1.0"
+
+# Vendored from the lean/ subdirectory of Leanist4/Leanist-tools at 01b0a77 (theorem-card tactic
+# exact_reverting). Depends only on Lean core. See vendor/README.md.
+
+[[lean_lib]]
+name = "LeanistCards"

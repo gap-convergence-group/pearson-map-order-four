@@ -1,0 +1,30 @@
+name = "Leanist"
+version = "0.1.0"
+
+# Vendored subset of Leanist (Leanist4/Leanist at 4689625): only the modules that FixedPoints imports
+# and their dependencies. See vendor/README.md.
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0493595ecd5da8ef14742febab99728f98e948e8"
+
+[[require]]
+name = "LeanistCards"
+path = "../LeanistCards"
+
+# Semialgebraic geometry from Tau Ceti (Apache-2.0), pinned to a commit.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "f7d05f996f2ebbf60936ac2ee16e92aad7a8a938"
+
+[[lean_lib]]
+name = "Leanist"
+globs = ["Leanist.+"]

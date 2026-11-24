@@ -1,0 +1,19 @@
+name = "FixedPoints"
+defaultTargets = ["FixedPoints"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+weak.linter.mathlibStandardSet = true
+
+# Leanist brings Mathlib 0493595 (Lean v4.35.0-rc3) and Tau Ceti (semialgebraic geometry). The parts of
+# Leanist and LeanistCards that this project uses are vendored under vendor/ (see vendor/README.md).
+
+[[require]]
+name = "Leanist"
+path = "vendor/Leanist"
+
+[[lean_lib]]
+name = "FixedPoints"
+globs = ["FixedPoints.+"]

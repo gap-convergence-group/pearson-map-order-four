@@ -1,0 +1,7 @@
+Leanist includes third-party code:
+
+- Leanist/Vendor/Econlib/ — Brouwer's fixed-point theorem and the cubical Sperner lemma,
+  from danlyng/Econlib (https://github.com/danlyng/Econlib), commit 003655c,
+  Copyright (c) 2026 Daniel Lyng, licensed under the Apache License 2.0
+  (Leanist/Vendor/Econlib/LICENSE). Modifications are listed in
+  Leanist/Vendor/Econlib/README.md.
