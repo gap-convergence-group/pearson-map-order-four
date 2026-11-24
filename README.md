@@ -1,7 +1,7 @@
 # Global Convergence of the Pearson Correlation Map in Order Four: Lean 4 formalization
 
 This repository accompanies the paper *Global Convergence of the Pearson Correlation Map in Order Four*.
-It holds the Lean 4 formalization of the paper's numbered results and two documents generated from it.
+It holds the Lean 4 formalization of the paper's numbered results and a document generated from it.
 
 ## Contents
 
@@ -9,9 +9,8 @@ It holds the Lean 4 formalization of the paper's numbered results and two docume
 |---|---|
 | `lean/` | A Lean 4 project with the statements and proofs of the paper's 19 numbered theorems, lemmas, propositions and corollaries, and everything they depend on. `lean/FixedPoints/Manuscript/` has one file per numbered result. `lean/ALIGNMENT.md` lists, for each result, the Lean declarations placed under it. |
 | `evidence/` | The evidence version (32 pages): each numbered result of the paper, as stated in the paper, paired with the Lean statements placed under it. |
-| `complete/` | The complete version (360 pages): the statements together with English versions of their Lean proofs. |
 
-All three correspond to the draft of the paper dated 23 November 2026.
+Both correspond to the draft of the paper dated 23 November 2026.
 
 ## Status
 
@@ -22,7 +21,7 @@ All three correspond to the draft of the paper dated 23 November 2026.
 - Whether each Lean statement says the same thing as the paper's statement is checked by reading. The
   column `audit` of `lean/ALIGNMENT.md` shows which statements the authors have signed off (`attested`) and
   which they have not yet (`pending`).
-- The evidence version and the complete version were prepared with AI assistance, as each document states.
+- The evidence version was prepared with AI assistance, as the document states.
 
 ## Building
 
