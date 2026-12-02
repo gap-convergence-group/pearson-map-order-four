@@ -1,6 +1,6 @@
 {
   "arguments" : {
-    "accepted" : "f0fac299222d23780204b25c136d2b21fda23a7c62c50f82e2db5a38f867c1f3",
+    "accepted" : "90a571d74de0536d2361a691137d38fee43ccc5be9c12a2c254e8ea9df43c9f8",
     "aux" : "e7f8b1309c9b11d86bcddbd283f00ddcf41461c57bb0a1e999aa091a0d445534",
     "graph" : "f99d98b36f7a8b63a1c6b21d3454fe15aae0642a06b85090d82ec3d489b0529c",
     "manuscript" : "d0d7356068528f501050d27431930167b7bab44d299b9ad699e21ccbe3b17f72",
@@ -8,7 +8,7 @@
     "uses" : "9cf34d6792e257aa36f061d57ee5f148ad854c69998ca19f39eea27b7d5b58a4"
   },
   "files" : {
-    "ALIGNMENT.md" : "b64d185e3ead61ea7ad3719d7417a8e2edd81c94cf50fb352169042cca817f4b",
+    "ALIGNMENT.md" : "835c73be7c159b3e0290f12c258649ecede6a43b6f23f4ea9ba7cff8c5e8a1f1",
     "FixedPoints/Base.lean" : "bf7f88d52e39beb65fbc5a33774ef320230239ec910c3dda27217885bc827d15",
     "FixedPoints/Cards/AllEqualLengthQuadraticAtlas/the_degenerate_l_0_case_yields.lean" : "9dfa50ff771dd2ce4dc3a6a321c47dcb5744b939108e917c01c2d6ce2c7ab6cb",
     "FixedPoints/Cards/CFP/C.lean" : "07c1e8a7ad72ec1d9c5bd706be2144e793dfae8a0c915240b9fd1019a1ded972",
@@ -1605,7 +1605,7 @@
     "lake-manifest.json" : "6a75398a35b61008397eaf3dc3b3c26b09875d44f76e736edd54f8dd2e45522d",
     "lakefile.toml" : "bf89eab8d3707fd44d0a95d55647b3a46f7427550a08ff6e1f5991b860553ef9",
     "lean-toolchain" : "bc84812c94489d1e3e191baa1dc10d5eb684382d7fe9d2a5ab085e72c1c67e47",
-    "ledgers/global_convergence_n4/propositions/main.jsonl" : "c7033669aedc4ac2565d461acafaba0805a183bd04e3b9ae9f9cacabee22ef6d",
+    "ledgers/global_convergence_n4/propositions/main.jsonl" : "c5c236e86b363e351a5d4750bf62af8aad54c382f5c097d33081e9bad9ac38c4",
     "manuscripts.yaml" : "02e07d68b2ac6fb111269ac2acaf4a8ef28f8bb49a1ec05aa30df5499e675649",
     "store.yaml" : "9426442d16b8345ef8bcf9a8c0fe360076716e7beaf5fd79c1d7021cf802e07b",
     "vendor/Leanist/Leanist/Analysis/Degree.lean" : "6976cc777b66af1b8bdb230b5458b277c156325205e142cc07837aa4e405bc4e",
