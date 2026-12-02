@@ -8,14 +8,19 @@ It holds the Lean 4 formalization of the paper's numbered results and a document
 | Folder | What it holds |
 |---|---|
 | `lean/` | A Lean 4 project with the statements and proofs of the paper's 19 numbered theorems, lemmas, propositions and corollaries, and everything they depend on. `lean/FixedPoints/Manuscript/` has one file per numbered result. `lean/ALIGNMENT.md` lists, for each result, the Lean declarations placed under it. |
-| `evidence/` | The evidence version (32 pages): each numbered result of the paper, as stated in the paper, paired with the Lean statements placed under it. |
+| `evidence/` | The evidence version (33 pages): each numbered result of the paper, as stated in the paper, paired with the Lean statements placed under it. |
 
-Both correspond to the draft of the paper dated 23 November 2026.
+Both correspond to the draft of the paper dated 2 December 2026.
 
 ## Status
 
 - Every Lean statement placed under a numbered result is proved, without `sorry` and with only the standard
-  axioms of Lean. The evidence version records the check of 23 November 2026.
+  axioms of Lean. The evidence version records the check of 2 December 2026. On the same day `#print axioms`
+  on each of the 40 Lean statements placed under the numbered results printed `propext`, `Classical.choice`
+  and `Quot.sound` only.
+- Part (i) of Theorem 1 is not one Lean statement: it follows from the statement placed under Theorem 1
+  together with the classification placed under Corollary 17. Part (ii) is the two statements placed under
+  Theorem 18. The evidence version says this under Theorem 1.
 - The Lean proofs do not always use the same intermediate results as the proofs in the paper. The evidence
   version lists each difference with a reason.
 - Whether each Lean statement says the same thing as the paper's statement is checked by reading. The
@@ -25,8 +30,9 @@ Both correspond to the draft of the paper dated 23 November 2026.
 
 ## Building
 
-The toolchain is pinned in `lean/lean-toolchain` (Lean 4.35.0-rc3) and the dependencies, including Mathlib,
-in `lean/lake-manifest.json`. From `lean/`, run `lake build`.
+The toolchain is pinned in `lean/lean-toolchain` (Lean 4.35.0-rc3) and the dependencies in
+`lean/lake-manifest.json` (Mathlib at revision `0493595ecd5da8ef14742febab99728f98e948e8`). From `lean/`,
+run `lake build`.
 
 ## Third-party code
 
