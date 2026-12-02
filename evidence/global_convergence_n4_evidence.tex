@@ -1017,6 +1017,8 @@ labeled rank-three fixed matrices.
   {R ∈ FixedPointSet p | R.rank = 3}.ncard = 6 + 4 + 1 ∧
   (6 + 4 + 1 : ℕ) = 11
 \end{Verbatim}
+\paragraph{Parts of the statement.} Two Lean statements are placed under this corollary. The first takes as a hypothesis (\texttt{\_hc}) that the quartic polynomial written there has exactly one root in (121/1000, 122/1000). The Lean project defines the parameter of type B, \texttt{FPC.cStar}, as that root. The hypothesis is proved in Lean (\texttt{root\_unique} in FixedPoints/Helpers/N4/RhoEquation.lean), so it restricts nothing, and the same file proves that \texttt{FPC.cStar} is the draft's $\rho$, the unique solution in (3/25, 1/8) of the draft's equation. The second statement placed under Theorem 1 states the list of the legal fixed points without the hypothesis. As under Theorem 1, the draft's A and B are Q and W in Lean, its P and Q are V and U, and its family C is A; the set called \texttt{S₄} in the statement is the set of nonconstant sign-fixed matrices.
+
 \paragraph{Cited and used.} The draft's proof cites: Lemma 2, Proposition 6, Proposition 7, Lemma 8, Lemma 10. The Lean proofs use: Lemma 2.
 
 \begin{itemize}
