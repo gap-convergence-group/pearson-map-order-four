@@ -35,8 +35,11 @@ theorem _root_.FixedPoints.Manuscript.Theorem1_2 :
         (M ∈ GC4.SignFixed → M.rank = 1) ∧
         (M ∈ FPC.Orb FPC.Q ∨ M ∈ FPC.Orb (FPC.W FPC.cStar) ∨ M ∈ FPC.A → M.rank = 2) ∧
         (M ∈ FPC.Orb FPC.V ∨ M ∈ FPC.Orb FPC.U ∨ M = FPC.T → M.rank = 3)) ∧
-      ((121 / 1000 < FPC.cStar ∧ FPC.cStar < 122 / 1000) ∧
-        33 * FPC.cStar ^ 4 - 28 * FPC.cStar ^ 3 + 166 * FPC.cStar ^ 2 - 28 * FPC.cStar + 1 = 0) ∧
+      ((3 / 25 < FPC.cStar ∧ FPC.cStar < 1 / 8) ∧
+        14 * FPC.cStar - 1 - FPC.cStar ^ 2 =
+          4 * Real.sqrt 2 * FPC.cStar * Real.sqrt (1 - FPC.cStar ^ 2) ∧
+        ∀ r : ℝ, 3 / 25 < r → r < 1 / 8 →
+          14 * r - 1 - r ^ 2 = 4 * Real.sqrt 2 * r * Real.sqrt (1 - r ^ 2) → r = FPC.cStar) ∧
       MeasureTheory.volume
         {v : Fin 6 → ℝ | NaturalDomain (GC4.corrOfVec v) ∧
           ∀ R : ℕ → Matrix (Fin 4) (Fin 4) ℝ, GC4.IsLegalOrbit R → R 0 = GC4.corrOfVec v →

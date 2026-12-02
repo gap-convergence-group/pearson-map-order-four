@@ -11,6 +11,7 @@ import FixedPoints.Cards.GC4.almost_every_orbit_rank_three
 import FixedPoints.Cards.GC4.corrOfVec
 import FixedPoints.Helpers.N4.Spectra
 import FixedPoints.Helpers.N4.Assemble
+import FixedPoints.Helpers.N4.RhoEquation
 
 /-!
 # Theorem 1 with its parts (i) and (ii)
@@ -19,6 +20,8 @@ Everything here is put together from cards that are already proved: global conve
 classification of the fixed points, the ranks of the types, and the two almost-everywhere
 statements. The only argument of its own is that a legal orbit is determined by its first matrix,
 which lets the two null sets of the almost-everywhere statements be combined.
+The parameter of type B is stated as the draft defines it (the unique solution of its equation in
+`(3/25, 1/8)`); that this is `FPC.cStar` is `Helpers.N4RhoEquation.cStar_unique_solution`.
 -/
 
 open Matrix Filter Topology
@@ -33,15 +36,6 @@ lemma root_unique : ∃! c : ℝ, (121 / 1000 < c ∧ c < 122 / 1000) ∧
       (Polynomial.C 33 * Polynomial.X ^ 4 - Polynomial.C 28 * Polynomial.X ^ 3 +
         Polynomial.C 166 * Polynomial.X ^ 2 - Polynomial.C 28 * Polynomial.X +
         Polynomial.C 1) rfl).2
-
-lemma cStar_spec : (121 / 1000 < FPC.cStar ∧ FPC.cStar < 122 / 1000) ∧
-    33 * FPC.cStar ^ 4 - 28 * FPC.cStar ^ 3 + 166 * FPC.cStar ^ 2 - 28 * FPC.cStar + 1 = 0 := by
-  have h := root_unique
-  have hc : FPC.cStar = Classical.choose h.exists := by
-    unfold FPC.cStar
-    simp only [h, ↓reduceDIte]
-  rw [hc]
-  exact Classical.choose_spec h.exists
 
 lemma fixed_iff (M : Matrix (Fin 4) (Fin 4) ℝ) :
     (NaturalDomain M ∧ pearson M = M) ↔
@@ -124,15 +118,18 @@ theorem solution :
     (M ∈ GC4.SignFixed → M.rank = 1) ∧
     (M ∈ FPC.Orb FPC.Q ∨ M ∈ FPC.Orb (FPC.W FPC.cStar) ∨ M ∈ FPC.A → M.rank = 2) ∧
     (M ∈ FPC.Orb FPC.V ∨ M ∈ FPC.Orb FPC.U ∨ M = FPC.T → M.rank = 3)) ∧
-  ((121 / 1000 < FPC.cStar ∧ FPC.cStar < 122 / 1000) ∧
-    33 * FPC.cStar ^ 4 - 28 * FPC.cStar ^ 3 + 166 * FPC.cStar ^ 2 - 28 * FPC.cStar + 1 = 0) ∧
+  ((3 / 25 < FPC.cStar ∧ FPC.cStar < 1 / 8) ∧
+    14 * FPC.cStar - 1 - FPC.cStar ^ 2 =
+      4 * Real.sqrt 2 * FPC.cStar * Real.sqrt (1 - FPC.cStar ^ 2) ∧
+    ∀ r : ℝ, 3 / 25 < r → r < 1 / 8 →
+      14 * r - 1 - r ^ 2 = 4 * Real.sqrt 2 * r * Real.sqrt (1 - r ^ 2) → r = FPC.cStar) ∧
   MeasureTheory.volume
     {v : Fin 6 → ℝ | NaturalDomain (GC4.corrOfVec v) ∧
       ∀ R : ℕ → Matrix (Fin 4) (Fin 4) ℝ, GC4.IsLegalOrbit R → R 0 = GC4.corrOfVec v →
         ¬ ((∃ S : Matrix (Fin 4) (Fin 4) ℝ, S ∈ GC4.SignFixed ∧ Tendsto R atTop (𝓝 S)) ∧
           ∀ k : ℕ, 1 ≤ k → (R k).rank = 3)} = 0 := by
   intro _
-  refine ⟨?_, fixed_iff, ranks, cStar_spec, generic⟩
+  refine ⟨?_, fixed_iff, ranks, FixedPoints.Helpers.N4RhoEquation.cStar_unique_solution, generic⟩
   intro R₀ h
   obtain ⟨R, M, h0, hR, hM, hfix, hlim⟩ := GC4.global_convergence_order_four R₀ h
   exact ⟨R, M, h0, hR, hM, hfix, hlim, (fixed_iff M).mp ⟨hM, hfix⟩⟩
