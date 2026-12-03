@@ -10,7 +10,7 @@ It holds the Lean 4 formalization of the paper's numbered results and a document
 | `lean/` | A Lean 4 project with the statements and proofs of the paper's 19 numbered theorems, lemmas, propositions and corollaries, and everything they depend on. `lean/FixedPoints/Manuscript/` has one file per numbered result. `lean/ALIGNMENT.md` lists, for each result, the Lean declarations placed under it. |
 | `evidence/` | The evidence version (35 pages): each numbered result of the paper, as stated in the paper, paired with the Lean statements placed under it. |
 
-Both correspond to the draft of the paper dated 2 December 2026.
+Both correspond to the draft of the paper dated 3 December 2026.
 
 ## Status
 
